@@ -1,0 +1,121 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2cm,top=1.7cm,bottom=1.8cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\setlist{itemsep=1pt,topsep=3pt,leftmargin=1.4em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\Ga}{\mathrm{Gamma}}
+\newcommand{\Ex}{\mathrm{Exp}}
+\newcommand{\IG}{\mathrm{IG}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\PL}{\mathrm{PL}}
+
+\title{\vspace{-1.2em}\Large Truncated shot-noise Plackett--Luce model:\\ full conditionals and Gibbs sampler}
+\author{Group R4 \textperiodcentered{} working note}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+
+\section*{1. Model}
+Users $\ell=1,\dots,N$ each give a top-$m$ list $\rho_\ell=(\rho_{\ell 1},\dots,\rho_{\ell m})$ over films $j=1,\dots,J$, placed at known
+positions $x_j\in\mathbb{R}^d$ of the film space. Following the working model of the tutor's note (truncated CRM with $J$ atoms
+at fixed locations, mother process truncated to $L$ atoms):
+\begin{align*}
+\rho_\ell \mid w &\overset{iid}{\sim} \PL(w), && \ell=1,\dots,N,\\
+w_j \mid \Lambda &\overset{ind}{\sim} \Ga\big(\eta_j,\,1\big), \quad \eta_j=\eta_\Lambda(x_j)=\sum_{l=1}^{L}\gamma_l\,k_{lj}, && j=1,\dots,J,\\
+\gamma_l \overset{iid}{\sim} \Ga(a_0/L,\,b_0),\qquad
+\tau_l &\overset{iid}{\sim} \N_d(\tau_0,\,s_0^2 I_d),\qquad \sigma_l^2 \overset{iid}{\sim} \IG(a_\sigma,\,b_\sigma), && l=1,\dots,L,
+\end{align*}
+with Gaussian kernel $k_{lj}=\N_d(x_j\mid\tau_l,\sigma_l^2 I_d)=(2\pi\sigma_l^2)^{-d/2}\exp\{-\|x_j-\tau_l\|^2/(2\sigma_l^2)\}$.
+Fixed by us: $m$, $J$ and the positions $x_j$, $L$, and the hyperparameters $(a_0,b_0,\tau_0,s_0^2,a_\sigma,b_\sigma)$.
+Inferred: $w$, the mothers $(\gamma_l,\tau_l,\sigma_l^2)_{l\le L}$ and hence the surface $\eta_\Lambda$.
+With $\eta_j\equiv\alpha/J$ (and rate $b$) we recover the base model of Caron, Teh \& Murphy (2014).
+
+\section*{2. Data augmentation}
+As in Caron, Teh \& Murphy (2014, Sec.~3.1), introduce the waiting times of the exponential race, $Z_{\ell i}$, $i=1,\dots,m$. Let
+\[
+R_{\ell i}=\sum_{j=1}^{J}\delta_{\ell ij}\,w_j=\sum_{j=1}^{J}w_j-\sum_{i'<i}w_{\rho_{\ell i'}},\qquad
+\delta_{\ell ij}=\begin{cases}0 & \text{if } j=\rho_{\ell i'} \text{ for some } i'<i,\\ 1 & \text{otherwise,}\end{cases}
+\]
+be the total weight still in the race at step $i$ of list $\ell$ (all $J$ films, ranked or not). Then
+\[
+p(\rho,Z\mid w)=\prod_{\ell=1}^{N}\prod_{i=1}^{m} w_{\rho_{\ell i}}\,e^{-Z_{\ell i}R_{\ell i}},
+\]
+and integrating out each $Z_{\ell i}$ returns the Plackett--Luce likelihood, since $\int_0^\infty w\,e^{-zR}\,dz=w/R$.
+
+\section*{3. Joint posterior}
+\begin{multline*}
+p(Z,w,\gamma,\tau,\sigma^2\mid\rho)\ \propto\
+\prod_{\ell,i} w_{\rho_{\ell i}}\,e^{-Z_{\ell i}R_{\ell i}}
+\;\prod_{j=1}^{J}\frac{w_j^{\eta_j-1}e^{-w_j}}{\Gamma(\eta_j)}\\
+\times\prod_{l=1}^{L}\gamma_l^{a_0/L-1}e^{-b_0\gamma_l}\,
+e^{-\|\tau_l-\tau_0\|^2/(2s_0^2)}\,(\sigma_l^2)^{-a_\sigma-1}e^{-b_\sigma/\sigma_l^2}.
+\end{multline*}
+
+\section*{4. Full conditionals}
+\textbf{(a) Waiting times.} Given $w$ the $Z_{\ell i}$ are independent:
+\[
+Z_{\ell i}\mid w,\rho\ \sim\ \Ex\big(R_{\ell i}\big).
+\]
+
+\textbf{(b) Weights} (conjugate). Collecting the terms in $w_j$,
+\[
+w_j\mid Z,\Lambda,\rho\ \overset{ind}{\sim}\ \Ga\Big(\eta_j+n_j,\ 1+E_j\Big),\qquad
+n_j=\#\{\ell:\ j\in\rho_\ell\},\quad E_j=\sum_{\ell,i}\delta_{\ell ij}Z_{\ell i}.
+\]
+$E_j$ is the time film $j$ spends in the race; for a film in no list $n_j=0$ and $E_j=\sum_{\ell,i}Z_{\ell i}$. Unlike the base model,
+these films no longer share one posterior: their shape $\eta_j$ depends on where they sit.
+
+\textbf{(c) Mothers} (not conjugate). Given $w$, the mothers are independent of $Z$ and $\rho$:
+\begin{multline*}
+\log p(\gamma,\tau,\sigma^2\mid w)=\sum_{j=1}^{J}\big[\eta_j\log w_j-\log\Gamma(\eta_j)\big]\\
++\sum_{l=1}^{L}\Big[\big(\tfrac{a_0}{L}-1\big)\log\gamma_l-b_0\gamma_l-\tfrac{\|\tau_l-\tau_0\|^2}{2s_0^2}-(a_\sigma+1)\log\sigma_l^2-\tfrac{b_\sigma}{\sigma_l^2}\Big]+\text{const}.
+\end{multline*}
+$\eta_j$ is a Gamma \emph{shape} and enters through $\log\Gamma(\eta_j)$, so no standard conditional exists: update each mother
+with Metropolis--Hastings. Updating mother $l$ changes only its own term, $\eta_j=\eta_j^{(-l)}+\gamma_l k_{lj}$, so one update costs $O(J)$.
+\begin{itemize}
+\item $\gamma_l$: random walk on $\log\gamma_l$, $\log\gamma_l'=\log\gamma_l+\varepsilon$, $\varepsilon\sim\N(0,h_\gamma^2)$; accept with probability
+$\min\{1,\ p(\gamma_l'\mid\cdot)\,\gamma_l'\,/\,[\,p(\gamma_l\mid\cdot)\,\gamma_l\,]\}$ (the factor $\gamma'/\gamma$ is the Jacobian of the log scale).
+\item $\tau_l$: Gaussian random walk $\tau_l'=\tau_l+\N_d(0,h_\tau^2 I_d)$; symmetric, so the ratio is $p(\tau_l'\mid\cdot)/p(\tau_l\mid\cdot)$.
+\item $\sigma_l^2$: random walk on $\log\sigma_l^2$, with Jacobian factor $\sigma_l^{2\prime}/\sigma_l^2$.
+\end{itemize}
+Tune $h_\gamma,h_\tau,h_\sigma$ for an acceptance rate of roughly 20--40\% (or adapt them during burn-in only).
+
+\section*{5. One sweep}
+\begin{enumerate}[label=\arabic*.]
+\item For every list, compute $R_{\ell i}$ by cumulative sums and draw $Z_{\ell i}\sim\Ex(R_{\ell i})$. \hfill $O(Nm)$
+\item Compute $E_j$ (total $\sum Z$ minus, for each appearance of $j$, the waiting times after it was picked) and draw
+$w_j\sim\Ga(\eta_j+n_j,\,1+E_j)$ for all $j$. \hfill $O(Nm+J)$
+\item For $l=1,\dots,L$: MH updates of $\gamma_l$, $\tau_l$, $\sigma_l^2$, keeping $\eta$ up to date. \hfill $O(LJ)$
+\end{enumerate}
+
+\section*{6. Practical points}
+\begin{itemize}
+\item \textbf{Small shapes.} Films far from every mother have $\eta_j\approx0$, so $w_j$ can underflow to 0 and $\log w_j=-\infty$.
+Work with $\log w_j$: for $\Ga(a,r)$ with $a<1$ use $w=G\,U^{1/a}/r$, $G\sim\Ga(a+1,1)$, $U\sim\mathrm{Unif}(0,1)$, i.e.\ $\log w=\log G+\log U/a-\log r$.
+\item \textbf{Identifiability.} $\PL(\cdot\mid c\,w)=\PL(\cdot\mid w)$, so the scale of $w$ (and of $\gamma$) is set only by the prior; mothers
+are exchangeable, so their labels switch. Monitor label-free quantities: normalised weights $p_j=w_j/\sum_k w_k$ and $\eta_\Lambda$ on a
+fixed grid of points. Report the posterior of $\eta_\Lambda$ as a map.
+\item \textbf{New films.} For a film at $y$, $\mathbb{E}(w_y\mid\Lambda)=\eta_\Lambda(y)$: average $\eta_\Lambda(y)$ over the draws.
+\item \textbf{Initialisation.} $\tau_l$ at the centres of a $k$-means with $L$ groups on the $x_j$; $\sigma_l^2$ at its prior mean; $\gamma_l$ so that
+$\eta_j$ is of order one at the films; $w_j\propto n_j+1$.
+\item \textbf{Hyperparameters} (we calibrate them): standardise the coordinates $x_j$; set $\tau_0$ at the centre of the map and $s_0$ so that
+the prior covers it; set $b_\sigma/(a_\sigma-1)$ to the squared size of a genre island; choose $a_0,b_0$ by a prior predictive check
+(draw mothers, weights and $N$ top-$m$ lists from the prior and compare the number of distinct films and the largest film count with the data).
+Since $\mathrm{CV}(w_j\mid\Lambda)=1/\sqrt{\eta_j}$, the scale of $\eta$ decides how strongly nearby films are tied together.
+\item \textbf{Testing order.} On simulated data with known truth: (i) steps 1--2 with the mothers fixed at the truth (recover $w$);
+(ii) step 3 with $w$ fixed at the truth (recover $\eta_\Lambda$); (iii) the full sweep, with $L$ larger than the true number of mothers.
+\end{itemize}
+
+\vspace{2pt}
+{\small \textbf{References.} Caron, F., Teh, Y.\,W. and Murphy, T.\,B. (2014). Bayesian nonparametric Plackett--Luce models for the analysis of
+preferences for college degree programmes. \emph{Ann.\ Appl.\ Stat.} \quad
+Carminati, A., Beraha, M., Camerlenghi, F. and Guglielmi, A. (2025). Hierarchical shot-noise Cox process mixtures for clustering across groups.
+arXiv:2510.14681. \quad Tutor's note, ``Some (maybe) useful notes'', November 2026.\par}
+\end{document}
