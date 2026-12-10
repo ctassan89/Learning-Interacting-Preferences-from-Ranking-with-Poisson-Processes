@@ -51,23 +51,30 @@ def eta_at(points, gamma, tau, sigma2):
 
 
 class Data:
-    """Top-m lists (N, m) as film indices 0..J-1, and film positions x (J, d)."""
+    """Top-m lists (N, m) as film indices 0..J-1, and film positions x (J, d).
+
+    Shorter lists are padded with -1 at the end (a list restricted to a subset of films is still a
+    Plackett–Luce list on that subset, by Luce's axiom)."""
 
     def __init__(self, lists, x):
         self.lists = np.asarray(lists, dtype=int)
         self.x = np.asarray(x, dtype=float)
         self.N, self.m = self.lists.shape
         self.J, self.d = self.x.shape
-        self.n = np.bincount(self.lists.ravel(), minlength=self.J)  # number of lists containing each film
+        self.mask = self.lists >= 0  # (N, m): True where a film is listed
+        assert (np.diff(self.mask.astype(int), axis=1) <= 0).all(), "padding (-1) must be at the end of a list"
+        self.safe = np.where(self.mask, self.lists, 0)  # indices usable for gathering
+        self.valid = self.lists[self.mask]
+        self.n = np.bincount(self.valid, minlength=self.J)  # number of lists containing each film
 
 
 # ------------------------------------------------------------------------------------------- the three steps
 def sample_z(w, data, rng):
     """Step 1. Z_li ~ Exp(R_li), R_li = total weight still in the race; also returns the exposures E_j."""
-    chosen = w[data.lists]
+    chosen = np.where(data.mask, w[data.safe], 0.0)
     before = np.concatenate([np.zeros((data.N, 1)), np.cumsum(chosen[:, :-1], axis=1)], axis=1)
     rates = w.sum() - before
-    Z = rng.exponential(1.0 / rates)
+    Z = rng.exponential(1.0 / rates) * data.mask  # no waiting time after the end of a shorter list
     return Z, exposure(Z, data)
 
 
@@ -76,7 +83,7 @@ def exposure(Z, data):
     tail = np.cumsum(Z[:, ::-1], axis=1)[:, ::-1]  # tail[:, i] = sum_{i' >= i} Z
     after = np.concatenate([tail[:, 1:], np.zeros((data.N, 1))], axis=1)
     E = np.full(data.J, Z.sum())
-    np.subtract.at(E, data.lists.ravel(), after.ravel())
+    np.subtract.at(E, data.valid, after[data.mask])
     return E
 
 
@@ -201,7 +208,7 @@ def initial_mothers(data, L, hyper, rng):
 
 # ------------------------------------------------------------------------------------------- one chain
 def run_chain(data, L, hyper, n_iter, burn_in, seed, grid=None, trace_points=None, fixed_eta=None, fixed_w=None,
-              mothers=None, adapt_every=50):
+              mothers=None, adapt_every=50, thin=1, dtype=np.float64):
     """Run one chain and keep the draws after burn-in.
 
     grid: (G, d) points where the posterior mean of eta is accumulated (a label-free map of the mothers);
@@ -210,6 +217,8 @@ def run_chain(data, L, hyper, n_iter, burn_in, seed, grid=None, trace_points=Non
     fixed_eta: (J,) keep eta fixed, run steps 1 and 3 only (block 1).
     fixed_w: (J,) keep w fixed, run the mothers only, targeting p(Lambda | w) (block 2).
     mothers: optional initial Mothers (otherwise initial_mothers).
+    thin, dtype: keep every thin-th draw of p, w, eta (and of the mothers and traces) in this dtype, to save
+                 memory with many films; the posterior means p_mean, eta_mean use every iteration.
     """
     rng = np.random.default_rng(seed)
     run_mothers = fixed_eta is None
@@ -229,8 +238,10 @@ def run_chain(data, L, hyper, n_iter, burn_in, seed, grid=None, trace_points=Non
     acc_window = np.zeros((L, 3))
     acc_total = np.zeros((L, 3))
 
-    keep = n_iter - burn_in
-    out = dict(p=np.empty((keep, data.J)), w=np.empty((keep, data.J)), eta=np.empty((keep, data.J)))
+    keep = (n_iter - burn_in) // thin
+    n_post = keep * thin  # post burn-in iterations that enter the running means
+    out = dict(p=np.empty((keep, data.J), dtype), w=np.empty((keep, data.J), dtype),
+               eta=np.empty((keep, data.J), dtype), p_mean=np.zeros(data.J), eta_mean=np.zeros(data.J))
     if run_mothers:
         out.update(gamma=np.empty((keep, L)), tau=np.empty((keep, L, data.d)), sigma2=np.empty((keep, L)))
         if grid is not None:
@@ -255,14 +266,19 @@ def run_chain(data, L, hyper, n_iter, burn_in, seed, grid=None, trace_points=Non
                     # a switched-off mother (gamma ~ 0) accepts every move of tau and sigma2: cap its steps
                     steps = np.minimum(steps, [2.0, hyper.s0, 2.0])
                     acc_window[:] = 0
-            else:
+            elif it < burn_in + n_post:
                 acc_total += a
         if run_weights:
             w, logw = sample_w(eta, data, E, rng)  # step 3
 
-        if it >= burn_in:
-            k = it - burn_in
-            out["p"][k] = np.exp(logw - logw.max()) / np.exp(logw - logw.max()).sum()
+        if burn_in <= it < burn_in + n_post:
+            p = np.exp(logw - logw.max())
+            p /= p.sum()
+            out["p_mean"] += p / n_post
+            out["eta_mean"] += eta / n_post
+        if burn_in <= it < burn_in + n_post and (it - burn_in) % thin == thin - 1:
+            k = (it - burn_in) // thin
+            out["p"][k] = p
             out["w"][k] = w
             out["eta"][k] = eta
             if run_mothers:
@@ -276,7 +292,7 @@ def run_chain(data, L, hyper, n_iter, burn_in, seed, grid=None, trace_points=Non
                     e = eta_at(trace_points, M.gamma, M.tau, M.sigma2)
                     out["eta_trace"][k], out["eta_trace_norm"][k] = e, e / total
     if run_mothers:
-        out["accept"] = acc_total / keep  # (L, 3): gamma, tau, sigma2
+        out["accept"] = acc_total / n_post  # (L, 3): gamma, tau, sigma2
         out["steps"] = steps
     return out
 

@@ -12,6 +12,7 @@ and the Gibbs sweep are in `notes/full_conditionals.pdf` (source: `notes/full_co
 | `sampler.py` | Gibbs sampler. One sweep: Z \| w (exponential), mothers \| Z with w integrated out (Metropolis–Hastings on log gamma, tau, log sigma2, step sizes adapted during burn-in), w \| Z, mothers (Gamma). Blocks can be fixed for testing. |
 | `check_sampler.py` | Tests the sampler one block at a time against the simulated truth; writes figures to `results/sncp/checks/`. |
 | `validate.py` | Validation of the full sampler (step 4): sensitivity to L, coverage over several datasets, harder settings, prediction of films never seen in the lists. Figures in `results/sncp/validation/`. |
+| `real_data.py` | First run on the real lists (step 5): prior predictive check (`--step prior`), 4 chains in parallel plus the base model (`--step fit`), summaries and figures (`--step summary`). Outputs in `results/sncp/real/`. |
 | `plots.py` | Diagnostic plots on label-free quantities: eta maps, weight recovery, traces. |
 
 ## Run (from the repository root)
@@ -53,7 +54,27 @@ All comparisons use scale-free quantities: normalised weights p_j and eta normal
 | Harder settings (L = 5) | 100 users instead of 500: p correlation 0.971, coverage 94%. Genres about 4 kernel widths apart: 0.995, 97%. Both: 0.970, 94%. Genre shares covered in every case; the map is recovered in all four. |
 | 15 films hidden from the lists | Predicted from eta at their position alone: rank correlation 0.91 with the true weights, 15 of 15 inside the 95% interval, intervals about 0.8 decades wide. The base model gives every hidden film the same prediction (rank correlation 0, interval 15 decades wide). |
 
-## Next
+## Real data, first run (step 5)
 
-Real data: standardise the map coordinates, calibrate the hyperparameters with a prior predictive check,
-run on all films with a position.
+```bash
+python -m experiments.sncp.real_data --step prior    # ~30 s
+python -m experiments.sncp.real_data --step fit      # 4 chains x 6,000 iterations: ~1 min on 4 cores
+```
+
+Needs `results/dimensionality_reduction/AE_A/film_space_2d.csv` (the map of the presentation, from
+`plot_film_space.py`). 9,025 films, 671 lists; the 15 ranked films without a position are removed from the
+catalogue and from the lists (32 lists become top-9 or top-8). Coordinates standardised. L = 10,
+a0 / L = 0.1, sigma2 ~ IG(4, 0.15), tau ~ N(0, I), total prior mass a0 / b0 = 300.
+
+| Check | Result |
+| --- | --- |
+| Prior predictive | The scale of eta matters little; 300 gives the closest number of distinct films (2,080 observed, inside the 10–90% band). No scale reproduces at the same time the most frequent film (81 lists) and the 1,107 films in exactly one list: users are more varied than one Plackett–Luce allows. |
+| Ranked films | Normalised weights converge (split R-hat ≤ 1.010). Same top 10 as the base model, in the same order; rank correlation with the base model 0.84 over the 2,080 ranked films. |
+| eta on the map | Varies little: 0.74–1.34 times the average film (10–90%). Higher for crime dramas around Shawshank and The Godfather (1.7x) and for thrillers (Se7en, The Sixth Sense, 1.3x), lower for documentaries (0.6x). Not converged: R-hat of normalised eta at the films median 1.075, max 1.78; some mothers park in empty parts of the map, where they cost nothing. |
+| Never-ranked films | The base model gives all 6,945 the same weight; the SNCP spreads them by a factor of about 2 (0.3 decades, 10–90%), following eta. |
+| Why so little structure | On this map popularity is barely smooth: rank correlation between a film's number of lists and the mean of its 10 nearest films is 0.07–0.08 (0.90 in the simulated data); ranked films are 25% of the neighbours of a ranked film and 23% of those of a never-ranked one. |
+
+Open points for the meeting: a map where popularity is smoother (other features, more dimensions, or a
+subset of films where the model works, as the tutor suggested); a prior on tau that keeps the mothers
+where the films are, to help convergence; groups of users (HSNCP) for the heterogeneity seen in the prior
+predictive check.
