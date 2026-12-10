@@ -4,6 +4,8 @@
 \usepackage[margin=2cm,top=1.7cm,bottom=1.8cm]{geometry}
 \usepackage{amsmath,amssymb,bm}
 \usepackage{enumitem}
+\usepackage[compact]{titlesec}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
 \setlist{itemsep=1pt,topsep=3pt,leftmargin=1.4em}
 \setlength{\parindent}{0pt}
@@ -87,12 +89,20 @@ $\min\{1,\ p(\gamma_l'\mid\cdot)\,\gamma_l'\,/\,[\,p(\gamma_l\mid\cdot)\,\gamma_
 \end{itemize}
 Tune $h_\gamma,h_\tau,h_\sigma$ for an acceptance rate of roughly 20--40\% (or adapt them during burn-in only).
 
+\textbf{(c$'$) Mothers with $w$ integrated out} (what the sampler uses). Since $p(\rho,Z\mid w)=\prod_j w_j^{n_j}e^{-w_jE_j}$ and $E_j$ does
+not depend on $w$, the weights can be integrated against their Gamma prior:
+\[
+\log p(\gamma,\tau,\sigma^2\mid Z,\rho)=\sum_{j=1}^{J}\big[\log\Gamma(\eta_j+n_j)-\log\Gamma(\eta_j)-\eta_j\log(1+E_j)\big]+\log p(\gamma,\tau,\sigma^2)+\text{const},
+\]
+with the same MH moves. Drawing the mothers from this and then $w$ from (b) samples $(\Lambda,w)$ jointly given $Z$, so
+$w$ must be drawn right after the mothers. It avoids the strong coupling between $w$ and $\eta$ and weights that underflow to 0.
+
 \section*{5. One sweep}
 \begin{enumerate}[label=\arabic*.]
-\item For every list, compute $R_{\ell i}$ by cumulative sums and draw $Z_{\ell i}\sim\Ex(R_{\ell i})$. \hfill $O(Nm)$
-\item Compute $E_j$ (total $\sum Z$ minus, for each appearance of $j$, the waiting times after it was picked) and draw
-$w_j\sim\Ga(\eta_j+n_j,\,1+E_j)$ for all $j$. \hfill $O(Nm+J)$
-\item For $l=1,\dots,L$: MH updates of $\gamma_l$, $\tau_l$, $\sigma_l^2$, keeping $\eta$ up to date. \hfill $O(LJ)$
+\item For every list, compute $R_{\ell i}$ by cumulative sums, draw $Z_{\ell i}\sim\Ex(R_{\ell i})$, and compute $E_j$ (total $\sum Z$ minus,
+for each appearance of $j$, the waiting times after it was picked). \hfill $O(Nm+J)$
+\item For $l=1,\dots,L$: MH updates of $\gamma_l$, $\tau_l$, $\sigma_l^2$ with target (c$'$), keeping $\eta$ up to date. \hfill $O(LJ)$
+\item Draw $w_j\sim\Ga(\eta_j+n_j,\,1+E_j)$ for all $j$. \hfill $O(J)$
 \end{enumerate}
 
 \section*{6. Practical points}
@@ -109,8 +119,8 @@ $\eta_j$ is of order one at the films; $w_j\propto n_j+1$.
 the prior covers it; set $b_\sigma/(a_\sigma-1)$ to the squared size of a genre island; choose $a_0,b_0$ by a prior predictive check
 (draw mothers, weights and $N$ top-$m$ lists from the prior and compare the number of distinct films and the largest film count with the data).
 Since $\mathrm{CV}(w_j\mid\Lambda)=1/\sqrt{\eta_j}$, the scale of $\eta$ decides how strongly nearby films are tied together.
-\item \textbf{Testing order.} On simulated data with known truth: (i) steps 1--2 with the mothers fixed at the truth (recover $w$);
-(ii) step 3 with $w$ fixed at the truth (recover $\eta_\Lambda$); (iii) the full sweep, with $L$ larger than the true number of mothers.
+\item \textbf{Testing order} (\texttt{check\_sampler.py}): (i) $Z$, $w$ with the mothers fixed at the truth; (ii) the mothers with $w$
+fixed at the truth, target (c); (iii) the full sweep with $L$ larger than the true number of mothers.
 \end{itemize}
 
 \vspace{2pt}

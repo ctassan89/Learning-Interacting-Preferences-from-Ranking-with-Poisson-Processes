@@ -6,19 +6,37 @@ and the Gibbs sweep are in `notes/full_conditionals.pdf` (source: `notes/full_co
 
 ## Files
 
-| File | What goes there |
+| File | What it does |
 | --- | --- |
-| `simulate.py` | Simulated dataset with known truth: 3 well-separated mothers in [0, 5]^2, films around them, weights, top-m lists. Saves the truth to `.npz` and plots every step. |
-| `sampler.py` | Gibbs sampler: waiting times Z, weights w (conjugate), mothers (gamma, tau, sigma^2) by Metropolis–Hastings. |
-| `plots.py` | Diagnostics on label-free quantities: eta on a grid, normalised weights, acceptance rates, R-hat. |
+| `simulate.py` | Simulated dataset with known truth: 3 well-separated mothers in [0, 5]^2, 90 films around them, weights, 500 top-10 lists. Saves the truth to `results/sncp/simulated/truth.npz` and plots the four checks. |
+| `sampler.py` | Gibbs sampler. One sweep: Z \| w (exponential), mothers \| Z with w integrated out (Metropolis–Hastings on log gamma, tau, log sigma2, step sizes adapted during burn-in), w \| Z, mothers (Gamma). Blocks can be fixed for testing. |
+| `check_sampler.py` | Tests the sampler one block at a time against the simulated truth; writes figures to `results/sncp/checks/`. |
+| `plots.py` | Diagnostic plots on label-free quantities: eta maps, weight recovery, traces. |
 
-## Order of work
+## Run (from the repository root)
 
-1. Simulate, and look at four plots before running anything: film positions, map of eta, weights on the map,
-   how often each genre appears in the lists.
-2. Test the sampler one block at a time against the simulated truth:
-   - Z and w with the mothers fixed at the truth (recover w);
-   - the mothers with w fixed at the truth (recover eta);
-   - the full sweep, with L larger than the true number of mothers.
-3. Real data: standardise the map coordinates, calibrate the hyperparameters with a prior predictive check,
-   then run on all films with a position.
+```bash
+python -m experiments.sncp.simulate                 # the simulated data and checks.png
+python -m experiments.sncp.check_sampler --block 1  # Z and w, mothers fixed at the truth   (~3 s)
+python -m experiments.sncp.check_sampler --block 2  # mothers, w fixed at the truth          (~15 s)
+python -m experiments.sncp.check_sampler --block 3  # full sampler from the lists, L = 5     (~40 s)
+```
+
+## Results on the simulated data (seed 2026, 4 chains)
+
+| Block | What is fixed | Result |
+| --- | --- | --- |
+| 1. Z and w | mothers at the truth | 95% intervals cover 99% of the true weights and 97% of the normalised ones; R-hat ≤ 1.001. The 6 films in no list get different posteriors, driven by their eta. |
+| 2. Mothers | w at the truth | eta at the films: correlation 0.996 with the truth, 94% coverage. gamma 30 / 10 / 2 → 33.1 / 9.9 / 1.8, centres within 0.1, sigma within 0.03. Acceptance 0.29–0.34. R-hat 1.004 with 12,000 iterations. |
+| 3. Full | nothing (L = 5, truth 3) | normalised weights: correlation 0.996, 98% coverage, R-hat 1.002. Share of eta by genre 73.6 / 23.2 / 3.3% (truth 73.6 / 22.2 / 4.2%), R-hat ≤ 1.004. 3 mothers active in 80% of the draws: the extra ones switch off. |
+
+Known issue: in block 3 the shape of eta inside the least popular genre (4% of the weight, 6 films in no
+list) mixes slowly, because the extra mothers sometimes share that region: R-hat of normalised eta at single
+films there is about 1.03 even with 16,000 iterations, while the genre totals converge. The scale of eta
+is weakly identified (sum of eta at the films: truth 1,294, posterior mean 1,110 [740, 1,558]): report
+normalised quantities.
+
+## Next
+
+Real data: standardise the map coordinates, calibrate the hyperparameters with a prior predictive check,
+run on all films with a position.
