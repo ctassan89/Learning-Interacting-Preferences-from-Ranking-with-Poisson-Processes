@@ -63,31 +63,36 @@ def sample_lists(w, n_users, m, rng):
     return np.argsort(-scores, axis=1)[:, :m]
 
 
-def simulate(n_users=N_USERS, m=M_TOP, films_per_genre=FILMS_PER_GENRE, spread=FILM_SPREAD, seed=SEED):
+def simulate(n_users=N_USERS, m=M_TOP, films_per_genre=FILMS_PER_GENRE, spread=FILM_SPREAD, seed=SEED,
+             tau=TAU, sigma2=SIGMA2, gamma=GAMMA, check_separation=True):
+    """Draw films, weights and lists from the truth. The mothers (tau, sigma2, gamma) can be changed to
+    build harder settings; check_separation=False allows genres that overlap."""
     rng = np.random.default_rng(seed)
-    L = len(GAMMA)
+    tau, sigma2, gamma = np.asarray(tau, float), np.asarray(sigma2, float), np.asarray(gamma, float)
+    L = len(gamma)
 
     # sanity check on the truth: kernels and film clouds must not overlap
-    dist = np.linalg.norm(TAU[:, None] - TAU[None], axis=-1)[np.triu_indices(L, 1)]
-    width = 3 * max(np.sqrt(SIGMA2).max(), spread)
-    assert dist.min() > 2 * width, "mothers too close: genres would overlap"
+    if check_separation:
+        dist = np.linalg.norm(tau[:, None] - tau[None], axis=-1)[np.triu_indices(L, 1)]
+        width = 3 * max(np.sqrt(sigma2).max(), spread)
+        assert dist.min() > 2 * width, "mothers too close: genres would overlap"
 
     # 1. film positions: clustered around the mothers, within MAX_RADIUS * spread of their mother
     genre = np.repeat(np.arange(L), films_per_genre)
-    x = TAU[genre] + spread * rng.standard_normal((len(genre), 2))
-    far = np.linalg.norm(x - TAU[genre], axis=1) > MAX_RADIUS * spread
+    x = tau[genre] + spread * rng.standard_normal((len(genre), 2))
+    far = np.linalg.norm(x - tau[genre], axis=1) > MAX_RADIUS * spread
     while far.any():
-        x[far] = TAU[genre[far]] + spread * rng.standard_normal((far.sum(), 2))
-        far = np.linalg.norm(x - TAU[genre], axis=1) > MAX_RADIUS * spread
+        x[far] = tau[genre[far]] + spread * rng.standard_normal((far.sum(), 2))
+        far = np.linalg.norm(x - tau[genre], axis=1) > MAX_RADIUS * spread
     assert ((x >= SPACE[0]) & (x <= SPACE[1])).all(), "a film fell outside the space"
 
     # 2. shapes and 3. weights
-    eta_x = eta(x)
+    eta_x = eta(x, gamma, tau, sigma2)
     w = rng.gamma(eta_x, 1.0)
 
     # 4. lists
     lists = sample_lists(w, n_users, m, rng)
-    return dict(tau=TAU, sigma2=SIGMA2, gamma=GAMMA, x=x, genre=genre, eta=eta_x, w=w, lists=lists,
+    return dict(tau=tau, sigma2=sigma2, gamma=gamma, x=x, genre=genre, eta=eta_x, w=w, lists=lists,
                 n_users=n_users, m=m, seed=seed, space=np.array(SPACE))
 
 
