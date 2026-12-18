@@ -107,7 +107,7 @@ class VisualizeUmapTests(unittest.TestCase):
         run = synthetic_run()
         genres = np.tile([[1, 0], [0, 1]], (16, 1))
         with patch(
-            "experiments.dimensionality_reduction.visualize_umap.genre_matrix",
+            "experiments.dimensionality_reduction.projection_common.genre_matrix",
             return_value=genres,
         ):
             report = evaluate_umap(run, run.embeddings, sample_size=20)
@@ -140,7 +140,7 @@ class VisualizeUmapTests(unittest.TestCase):
                 },
             )
             with patch(
-                "experiments.dimensionality_reduction.visualize_umap.MOVIES_CLEAN_PATH",
+                "experiments.dimensionality_reduction.projection_common.MOVIES_CLEAN_PATH",
                 metadata,
             ):
                 data = _display_data(small, small.embeddings, ("train",))
@@ -203,15 +203,15 @@ class VisualizeUmapTests(unittest.TestCase):
         genres = np.tile([[1, 0], [0, 1]], (16, 1))
         SpyKMeans.predict_values, SpyGmm.predict_values = [], []
         with patch(
-            "experiments.dimensionality_reduction.visualize_umap.KMeans", SpyKMeans
+            "experiments.dimensionality_reduction.projection_common.KMeans", SpyKMeans
         ), patch(
-            "experiments.dimensionality_reduction.visualize_umap.GaussianMixture",
+            "experiments.dimensionality_reduction.projection_common.GaussianMixture",
             SpyGmm,
         ), patch(
-            "experiments.dimensionality_reduction.visualize_umap.genre_matrix",
+            "experiments.dimensionality_reduction.projection_common.genre_matrix",
             return_value=genres,
         ), patch(
-            "experiments.dimensionality_reduction.visualize_umap._genre_names",
+            "experiments.dimensionality_reduction.projection_common._genre_names",
             return_value=["Action", "Drama"],
         ):
             report, details = evaluate_umap_clusters(run, coordinates)
@@ -234,13 +234,13 @@ class VisualizeUmapTests(unittest.TestCase):
         }
         genres = np.tile([[1, 0], [0, 1]], (16, 1))
         with patch(
-            "experiments.dimensionality_reduction.visualize_umap.genre_matrix",
+            "experiments.dimensionality_reduction.projection_common.genre_matrix",
             return_value=genres,
         ), patch(
-            "experiments.dimensionality_reduction.visualize_umap._genre_names",
+            "experiments.dimensionality_reduction.projection_common._genre_names",
             return_value=["Action", "Drama"],
         ), patch(
-            "experiments.dimensionality_reduction.visualize_umap.heldout_neighbor_genre_similarity",
+            "experiments.dimensionality_reduction.projection_common.heldout_neighbor_genre_similarity",
             return_value=0.5,
         ) as heldout_similarity:
             evaluate_umap_clusters(run, coordinates)
@@ -286,10 +286,10 @@ class VisualizeUmapTests(unittest.TestCase):
                     },
                 ),
             ), patch(
-                "experiments.dimensionality_reduction.visualize_umap.genre_matrix",
+                "experiments.dimensionality_reduction.projection_common.genre_matrix",
                 return_value=genres,
             ), patch(
-                "experiments.dimensionality_reduction.visualize_umap._genre_names",
+                "experiments.dimensionality_reduction.projection_common._genre_names",
                 return_value=["Action", "Drama"],
             ):
                 destination = write_cluster_evaluation(run, configuration)
