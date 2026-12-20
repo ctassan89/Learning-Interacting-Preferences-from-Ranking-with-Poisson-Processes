@@ -1,0 +1,20 @@
+{
+  "weights": {
+    "text": 0.0,
+    "genres": 1.5,
+    "language": 0.0,
+    "keywords": 1.0,
+    "cast": 1.0,
+    "directors": 1.0,
+    "writers": 1.0,
+    "companies": 1.0,
+    "collection": 0.25,
+    "year": 0.8660254037844387,
+    "runtime": 1.0,
+    "budget": 0.0,
+    "richness": 0.5
+  },
+  "tsne": "perp 100, exag 1",
+  "seed": 2026,
+  "input": "PCA 50"
+}

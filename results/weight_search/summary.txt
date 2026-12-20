@@ -1,0 +1,53 @@
+blocks: ['text', 'genres', 'language', 'keywords', 'cast', 'directors', 'writers', 'companies', 'collection', 'year', 'runtime', 'budget', 'richness']
+success block (TMDb votes, revenue): not available (no data/raw)
+start: pop 0.2077, genre 0.8192
+round 1 text       -> 0.0   pop 0.2084  genre 0.8193
+round 1 genres     -> 1.5   pop 0.2084  genre 0.8193
+round 1 language   -> 0.25  pop 0.2084  genre 0.8193
+round 1 keywords   -> 1.0   pop 0.2084  genre 0.8193
+round 1 cast       -> 1.0   pop 0.2084  genre 0.8193
+round 1 directors  -> 1.0   pop 0.2084  genre 0.8193
+round 1 writers    -> 1.0   pop 0.2084  genre 0.8193
+round 1 companies  -> 1.0   pop 0.2084  genre 0.8193
+round 1 collection -> 0.0   pop 0.2094  genre 0.8229
+round 1 year       -> 0.8660254037844387  pop 0.2094  genre 0.8229
+round 1 runtime    -> 1.0   pop 0.2105  genre 0.8203
+round 1 budget     -> 0.0   pop 0.2135  genre 0.8311
+round 1 richness   -> 0.5   pop 0.2312  genre 0.8259
+round 2 text       -> 0.0   pop 0.2312  genre 0.8259
+round 2 genres     -> 1.5   pop 0.2312  genre 0.8259
+round 2 language   -> 0.0   pop 0.2337  genre 0.8292
+round 2 keywords   -> 1.0   pop 0.2337  genre 0.8292
+round 2 cast       -> 1.0   pop 0.2337  genre 0.8292
+round 2 directors  -> 1.0   pop 0.2337  genre 0.8292
+round 2 writers    -> 1.0   pop 0.2337  genre 0.8292
+round 2 companies  -> 1.0   pop 0.2337  genre 0.8292
+round 2 collection -> 0.25  pop 0.2347  genre 0.8291
+round 2 year       -> 0.8660254037844387  pop 0.2347  genre 0.8291
+round 2 runtime    -> 1.0   pop 0.2347  genre 0.8291
+round 2 budget     -> 0.0   pop 0.2347  genre 0.8291
+round 2 richness   -> 0.5   pop 0.2347  genre 0.8291
+round 3 text       -> 0.0   pop 0.2347  genre 0.8291
+round 3 genres     -> 1.5   pop 0.2347  genre 0.8291
+round 3 language   -> 0.0   pop 0.2347  genre 0.8291
+round 3 keywords   -> 1.0   pop 0.2347  genre 0.8291
+round 3 cast       -> 1.0   pop 0.2347  genre 0.8291
+round 3 directors  -> 1.0   pop 0.2347  genre 0.8291
+round 3 writers    -> 1.0   pop 0.2347  genre 0.8291
+round 3 companies  -> 1.0   pop 0.2347  genre 0.8291
+round 3 collection -> 0.25  pop 0.2347  genre 0.8291
+round 3 year       -> 0.8660254037844387  pop 0.2347  genre 0.8291
+round 3 runtime    -> 1.0   pop 0.2347  genre 0.8291
+round 3 budget     -> 0.0   pop 0.2347  genre 0.8291
+round 3 richness   -> 0.5   pop 0.2347  genre 0.8291
+
+                     train pop  train genre  held-out pop  held-out genre
+current weights         0.2077       0.8192        0.1669          0.8123
+best weights            0.2347       0.8291        0.1847          0.8228
+current -> umap 2D      0.1326       0.7716        0.0931          0.7679
+current -> tsne 2D      0.1560       0.8802        0.1479          0.8725
+best -> umap 2D         0.1525       0.7880        0.1210          0.7800
+best -> tsne 2D         0.1699       0.8909        0.1838          0.8824
+
+best weights: text 0.0, genres 1.5, language 0.0, keywords 1.0, cast 1.0, directors 1.0, writers 1.0, companies 1.0, collection 0.25, year 0.8660254037844387, runtime 1.0, budget 0.0, richness 0.5
+time 599 s

@@ -1,0 +1,11 @@
+9025 films with a position, 671 lists; 34 list entries dropped (films without a position) in 32 lists
+observed: 2080 distinct films in the lists, the most frequent in 81 lists, 1107 films in exactly one list
+total prior mass a0/b0 | distinct films: median [10%, 90%] | largest count | films in one list
+                    10 |    865 [450, 1845] |    52 [27, 142] |   211 [91, 577]
+                    30 |   1286 [819, 2033] |    38 [22, 57] |   396 [201, 700]
+                   100 |   1103 [626, 1922] |    44 [21, 59] |   345 [188, 664]
+                   300 |   1630 [1199, 2100] |    30 [16, 59] |   585 [363, 904]
+                  1000 |   1452 [983, 1958] |    34 [26, 82] |   461 [307, 783]
+                  3000 |   1612 [995, 1982] |    28 [24, 71] |   608 [336, 826]
+                 10000 |   1483 [1115, 1988] |    30 [22, 51] |   484 [325, 806]
+outputs in results/sncp/real_weighted_tsne

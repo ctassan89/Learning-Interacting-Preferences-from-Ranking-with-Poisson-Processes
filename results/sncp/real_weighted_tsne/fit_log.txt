@@ -1,0 +1,37 @@
+9025 films with a position, 671 lists; 34 list entries dropped (films without a position) in 32 lists
+SNCP: 4 chains x 6000 iterations in 98 s
+base model: 2 chains in 6 s
+split R-hat, normalised weights of the 2080 ranked films: median 1.000, max 1.007; normalised eta at all films: median 1.043, max 1.462
+acceptance (gamma, tau, sigma2), mean over chains and mothers: [0.38 0.36 0.33]
+share of the total jump of the largest mothers (posterior mean): [0.729 0.141 0.047 0.025 0.018 0.014]
+ranked films: rank correlation of SNCP and base-model weights 0.843
+top 10 ranked films (SNCP p_mean %, base %):
+   The Shawshank Redemption                 1.066  base 1.275  (in 81 lists)
+   Pulp Fiction                             0.830  base 0.991  (in 64 lists)
+   The Silence of the Lambs                 0.816  base 0.974  (in 63 lists)
+   Schindler's List                         0.757  base 0.906  (in 58 lists)
+   Star Wars                                0.725  base 0.861  (in 56 lists)
+   Forrest Gump                             0.659  base 0.783  (in 51 lists)
+   Fargo                                    0.618  base 0.740  (in 48 lists)
+   The Godfather                            0.553  base 0.654  (in 43 lists)
+   The Empire Strikes Back                  0.538  base 0.635  (in 42 lists)
+   The Lord of the Rings: The Fellowship of 0.487  base 0.578  (in 38 lists)
+never-ranked films (6945): base model gives all of them the same weight (0.00002%); SNCP spreads them over 0.3 decades (10%–90%)
+never-ranked films with the largest predicted weight:
+   Hoffa                                         0.0071%  [0.0000, 0.0357]
+   J. Edgar                                      0.0071%  [0.0000, 0.0349]
+   The Conspirator                               0.0070%  [0.0000, 0.0342]
+   The Krays                                     0.0068%  [0.0000, 0.0320]
+   Citizen X                                     0.0068%  [0.0000, 0.0325]
+   Sacco & Vanzetti                              0.0067%  [0.0000, 0.0340]
+   Wall Street: Money Never Sleeps               0.0050%  [0.0000, 0.0267]
+   True Crime                                    0.0049%  [0.0000, 0.0285]
+   Brubaker                                      0.0047%  [0.0000, 0.0269]
+   Perfume: The Story of a Murderer              0.0047%  [0.0000, 0.0258]
+   Olive Kitteridge                              0.0046%  [0.0000, 0.0242]
+   The Place Beyond the Pines                    0.0045%  [0.0000, 0.0258]
+   Anne of Green Gables                          0.0044%  [0.0000, 0.0246]
+   Nuremberg                                     0.0044%  [0.0000, 0.0275]
+   Gomorrah                                      0.0044%  [0.0000, 0.0238]
+is popularity smooth on the map? rank correlation between a film's number of lists and the mean of its 10 nearest films 0.150; ranked films among the neighbours of a ranked film 29.6%, of a never-ranked film 20.9%
+outputs in results/sncp/real_weighted_tsne
