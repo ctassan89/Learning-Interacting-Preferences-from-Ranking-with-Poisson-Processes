@@ -1,0 +1,15 @@
+base: {"model": "base model, alpha 300", "log_score": -83.78729089864166, "log_per_pick_seen": -6.8290413255972116, "log_per_pick_new": -12.087560842988152, "new_film_auc": 0.487824229122399, "spearman_all": 0.29329686863002474, "spearman_new": -0.007675458114163284}
+A_full_26: log score -77.276 (shuffled -77.485), AUC new 0.639 (shuffled max 0.514), R-hat eta median 1.074 99% 1.481, 13 mothers, 949 s
+B_full_6: log score -77.156 (shuffled -77.617), AUC new 0.638 (shuffled max 0.516), R-hat eta median 1.088 99% 1.596, 15 mothers, 1060 s
+A_umap_3: log score -77.206 (shuffled -77.627), AUC new 0.607 (shuffled max 0.543), R-hat eta median 1.052 99% 1.572, 20 mothers, 577 s
+A_umap_5: log score -77.341 (shuffled -77.551), AUC new 0.616 (shuffled max 0.517), R-hat eta median 1.054 99% 1.339, 20 mothers, 574 s
+A_umap_8: log score -77.403 (shuffled -77.583), AUC new 0.621 (shuffled max 0.517), R-hat eta median 1.082 99% 1.765, 18 mothers, 628 s
+A_autoencoder_3: log score -77.564 (shuffled -77.555), AUC new 0.623 (shuffled max 0.516), R-hat eta median 1.055 99% 2.569, 17 mothers, 578 s
+A_autoencoder_5: log score -77.472 (shuffled -77.515), AUC new 0.635 (shuffled max 0.525), R-hat eta median 1.035 99% 1.511, 17 mothers, 572 s
+A_autoencoder_8: log score -77.028 (shuffled -77.607), AUC new 0.648 (shuffled max 0.512), R-hat eta median 1.113 99% 1.850, 20 mothers, 616 s
+A_isomap_3: log score -77.530 (shuffled -77.557), AUC new 0.609 (shuffled max 0.502), R-hat eta median 1.021 99% 1.119, 20 mothers, 553 s
+A_isomap_5: log score -77.367 (shuffled -77.472), AUC new 0.635 (shuffled max 0.502), R-hat eta median 1.043 99% 1.241, 15 mothers, 558 s
+A_isomap_8: log score -77.305 (shuffled -77.528), AUC new 0.635 (shuffled max 0.509), R-hat eta median 1.056 99% 1.307, 16 mothers, 600 s
+A_diffusion_3: log score -77.218 (shuffled -77.520), AUC new 0.609 (shuffled max 0.492), R-hat eta median 1.029 99% 1.145, 17 mothers, 603 s
+A_diffusion_5: log score -77.155 (shuffled -77.560), AUC new 0.620 (shuffled max 0.504), R-hat eta median 1.056 99% 1.403, 18 mothers, 569 s
+A_diffusion_8: log score -77.286 (shuffled -77.508), AUC new 0.628 (shuffled max 0.526), R-hat eta median 1.066 99% 1.921, 19 mothers, 604 s

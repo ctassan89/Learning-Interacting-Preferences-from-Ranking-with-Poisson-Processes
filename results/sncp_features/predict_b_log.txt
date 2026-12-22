@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/carlo/BS/Learning-Interacting-Preferences-from-Ranking-with-Poisson-Processes/experiments/sncp_features/predict_b.py", line 67, in <module>
+    main()
+  File "/home/carlo/BS/Learning-Interacting-Preferences-from-Ranking-with-Poisson-Processes/experiments/sncp_features/predict_b.py", line 63, in main
+    print(f"{out[seconds]:.0f} s")
+                 ^^^^^^^
+NameError: name 'seconds' is not defined
+R-hat eta median 1.001 99% 1.031 max 1.117 | log eta median 1.002 99% 1.036 | corr. of log eta between chains min 0.999 mean 0.999 | share of films below 1.01: 0.916
+base           log score -83.787  AUC new 0.488
+real           log score -77.105  AUC new 0.635
+shuffled 0     log score -77.497  AUC new 0.494
+shuffled 1     log score -77.663  AUC new 0.485
+shuffled 2     log score -77.491  AUC new 0.512
+shuffled 3     log score -77.615  AUC new 0.497
+shuffled 4     log score -77.652  AUC new 0.473
+real, chain 0  log score -77.496  AUC new 0.633
+real, chain 1  log score -77.594  AUC new 0.637
+real, chain 2  log score -77.498  AUC new 0.634
+real, chain 3  log score -77.301  AUC new 0.635

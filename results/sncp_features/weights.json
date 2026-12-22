@@ -1,0 +1,9 @@
+{
+  "year": 2.0,
+  "runtime": 1.0,
+  "cast_freq": 0.25,
+  "director_freq": 0.5,
+  "companies_freq": 0.5,
+  "keyword_count": 1.5,
+  "genres": 1.0
+}

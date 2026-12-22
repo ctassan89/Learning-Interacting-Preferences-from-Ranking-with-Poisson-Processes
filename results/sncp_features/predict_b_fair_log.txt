@@ -1,0 +1,5 @@
+log score -77.582  new picks -10.742  AUC new 0.633
+log score -77.629  new picks -10.725  AUC new 0.636
+log score -77.451  new picks -10.727  AUC new 0.635
+log score -77.839  new picks -10.736  AUC new 0.633
+log score -77.691  new picks -10.726  AUC new 0.631

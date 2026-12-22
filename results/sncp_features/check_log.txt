@@ -1,0 +1,33 @@
+space                         B_full_6
+corr_p                        0.800985
+cover_p                       0.953573
+rhat_p_median                 0.999996
+rhat_p_max                    1.024992
+corr_eta                      0.945043
+cover_eta                     0.836898
+rhat_eta_median               1.003112
+rhat_eta_max                   1.15413
+accept             0.77 0.31 0.32 0.30
+active_mothers                      14
+space                   A_full_26
+corr_p                   0.284779
+cover_p                  0.989695
+rhat_p_median            0.999999
+rhat_p_max               1.051337
+corr_eta                 0.613131
+cover_eta                 0.91313
+rhat_eta_median          1.001534
+rhat_eta_max             1.878701
+accept             0.77 0.30 0.31
+active_mothers                 11
+space                    A_umap_5
+corr_p                   0.708293
+cover_p                  0.968864
+rhat_p_median                 1.0
+rhat_p_max               1.005888
+corr_eta                 0.799124
+cover_eta                0.601884
+rhat_eta_median          1.000452
+rhat_eta_max             1.077854
+accept             0.80 0.33 0.32
+active_mothers                  9

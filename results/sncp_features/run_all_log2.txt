@@ -1,0 +1,56 @@
+base: {"model": "base model, alpha 300", "log_score": -83.78729089864166, "log_per_pick_seen": -6.8290413255972116, "log_per_pick_new": -12.087560842988152, "new_film_auc": 0.487824229122399, "spearman_all": 0.29329686863002474, "spearman_new": -0.007675458114163284}
+A_full_26: done already
+B_full_6: done already
+A_umap_3: done already
+A_umap_5: done already
+A_umap_8: done already
+A_autoencoder_3: done already
+A_autoencoder_5: done already
+A_autoencoder_8: done already
+A_isomap_3: done already
+A_isomap_5: done already
+A_isomap_8: done already
+A_diffusion_3: done already
+A_diffusion_5: done already
+A_diffusion_8: done already
+A_kpca_3: log score -77.203 (shuffled -77.549), AUC new 0.641 (shuffled max 0.533), R-hat eta median 1.034 99% 1.160, 16 mothers, 865 s
+A_kpca_5: log score -77.385 (shuffled -77.494), AUC new 0.633 (shuffled max 0.526), R-hat eta median 1.033 99% 1.320, 18 mothers, 15981 s
+A_kpca_8: log score -77.374 (shuffled -77.538), AUC new 0.642 (shuffled max 0.537), R-hat eta median 1.052 99% 1.264, 16 mothers, 557 s
+B_umap_3: log score -77.265 (shuffled -77.652), AUC new 0.638 (shuffled max 0.532), R-hat eta median 1.096 99% 1.694, 18 mothers, 1029 s
+B_umap_5: log score -77.184 (shuffled -77.652), AUC new 0.648 (shuffled max 0.505), R-hat eta median 1.130 99% 1.738, 18 mothers, 1058 s
+B_autoencoder_3: log score -77.532 (shuffled -77.632), AUC new 0.629 (shuffled max 0.499), R-hat eta median 1.061 99% 1.551, 18 mothers, 1045 s
+B_autoencoder_5: log score -77.312 (shuffled -77.618), AUC new 0.632 (shuffled max 0.513), R-hat eta median 1.070 99% 1.428, 17 mothers, 1067 s
+B_isomap_3: log score -77.497 (shuffled -77.537), AUC new 0.628 (shuffled max 0.517), R-hat eta median 1.117 99% 1.737, 16 mothers, 1024 s
+B_isomap_5: log score -77.491 (shuffled -77.562), AUC new 0.629 (shuffled max 0.510), R-hat eta median 1.071 99% 1.507, 16 mothers, 1053 s
+B_diffusion_3: log score -77.509 (shuffled -77.566), AUC new 0.630 (shuffled max 0.527), R-hat eta median 1.093 99% 1.585, 15 mothers, 1096 s
+B_diffusion_5: log score -77.220 (shuffled -77.471), AUC new 0.642 (shuffled max 0.526), R-hat eta median 1.130 99% 1.595, 15 mothers, 1067 s
+B_kpca_3: log score -77.569 (shuffled -77.606), AUC new 0.634 (shuffled max 0.520), R-hat eta median 1.082 99% 1.542, 18 mothers, 1053 s
+B_kpca_5: log score -77.227 (shuffled -77.630), AUC new 0.642 (shuffled max 0.510), R-hat eta median 1.088 99% 1.415, 16 mothers, 1029 s
+          space  log_score_gain  log_score_gain_shuffled_max  new_film_auc  new_film_auc_shuffled_max  new_film_auc_shuffled_mean  per_pick_new  spearman_new  rhat_eta_median  rhat_eta_99  rhat_p_99  active_mothers  converges  beats_null  beats_base
+      A_full_26           6.511                        6.384         0.639                      0.514                       0.503       -10.705         0.088            1.074        1.481      1.012              13      False        True        True
+       B_full_6           6.631                        6.232         0.638                      0.516                       0.490       -10.726         0.087            1.088        1.596      1.026              15      False        True        True
+       A_umap_3           6.582                        6.234         0.607                      0.543                       0.516       -10.763         0.068            1.052        1.572      1.008              20      False        True        True
+       A_umap_5           6.447                        6.272         0.616                      0.517                       0.492       -10.758         0.073            1.054        1.339      1.010              20      False        True        True
+       A_umap_8           6.384                        6.259         0.621                      0.517                       0.493       -10.761         0.076            1.082        1.765      1.016              18      False        True        True
+A_autoencoder_3           6.223                        6.360         0.623                      0.516                       0.501       -10.756         0.078            1.055        2.569      1.014              17      False       False        True
+A_autoencoder_5           6.315                        6.383         0.635                      0.525                       0.509       -10.754         0.085            1.035        1.511      1.010              17      False       False        True
+A_autoencoder_8           6.759                        6.256         0.648                      0.512                       0.495       -10.683         0.093            1.113        1.850      1.024              20      False        True        True
+     A_isomap_3           6.258                        6.397         0.609                      0.502                       0.485       -10.818         0.069            1.021        1.119      1.005              20      False       False        True
+     A_isomap_5           6.420                        6.377         0.635                      0.502                       0.492       -10.753         0.085            1.043        1.241      1.006              15      False        True        True
+     A_isomap_8           6.482                        6.457         0.635                      0.509                       0.499       -10.748         0.085            1.056        1.307      1.009              16      False        True        True
+  A_diffusion_3           6.569                        6.385         0.609                      0.492                       0.481       -10.783         0.069            1.029        1.145      1.005              17      False        True        True
+  A_diffusion_5           6.633                        6.339         0.620                      0.504                       0.482       -10.744         0.076            1.056        1.403      1.009              18      False        True        True
+  A_diffusion_8           6.501                        6.374         0.628                      0.526                       0.509       -10.730         0.081            1.066        1.921      1.017              19      False        True        True
+       A_kpca_3           6.584                        6.267         0.641                      0.533                       0.509       -10.752         0.089            1.034        1.160      1.005              16      False        True        True
+       A_kpca_5           6.402                        6.389         0.633                      0.526                       0.503       -10.775         0.084            1.033        1.320      1.008              18      False        True        True
+       A_kpca_8           6.414                        6.340         0.642                      0.537                       0.495       -10.739         0.090            1.052        1.264      1.009              16      False        True        True
+       B_umap_3           6.523                        6.298         0.638                      0.532                       0.500       -10.736         0.087            1.096        1.694      1.019              18      False        True        True
+       B_umap_5           6.604                        6.190         0.648                      0.505                       0.494       -10.707         0.093            1.130        1.738      1.021              18      False        True        True
+B_autoencoder_3           6.255                        6.215         0.629                      0.499                       0.485       -10.750         0.082            1.061        1.551      1.014              18      False        True        True
+B_autoencoder_5           6.475                        6.251         0.632                      0.513                       0.499       -10.713         0.084            1.070        1.428      1.018              17      False        True        True
+     B_isomap_3           6.290                        6.405         0.628                      0.517                       0.498       -10.769         0.081            1.117        1.737      1.022              16      False       False        True
+     B_isomap_5           6.296                        6.280         0.629                      0.510                       0.495       -10.745         0.082            1.071        1.507      1.024              16      False        True        True
+  B_diffusion_3           6.278                        6.326         0.630                      0.527                       0.509       -10.757         0.082            1.093        1.585      1.015              15      False       False        True
+  B_diffusion_5           6.567                        6.446         0.642                      0.526                       0.511       -10.700         0.090            1.130        1.595      1.024              15      False        True        True
+       B_kpca_3           6.218                        6.321         0.634                      0.520                       0.503       -10.769         0.084            1.082        1.542      1.015              18      False       False        True
+       B_kpca_5           6.561                        6.282         0.642                      0.510                       0.492       -10.701         0.090            1.088        1.415      1.024              16      False        True        True
